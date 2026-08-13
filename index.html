@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSW Math Ext 1 | Hardest Questions Archive</title>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for refined typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Link to stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- MathJax Configuration for LaTeX Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <!-- MathJax Library -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Top Navigation Bar -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">$$\sum$$</div>
+                    <h1>Ext 1 <span>Masterclass</span></h1>
+                </div>
+                <div class="archive-meta">
+                    <span class="meta-label">Curated Question Archive</span>
+                    <span class="year-pill">2020–2025</span>
+                </div>
+            </div>
+
+            <!-- Redesigned Structured Source Tags -->
+            <div class="header-sources">
+                <span class="source-badge badge-hsc">
+                    <span class="badge-dot"></span>HSC (NESA)
+                </span>
+                <span class="source-badge badge-cssa">
+                    <span class="badge-dot"></span>CSSA
+                </span>
+                <span class="source-badge badge-independent">
+                    <span class="badge-dot"></span>Independent
+                </span>
+                <span class="source-badge badge-selective">
+                    <span class="badge-dot"></span>Selective Schools
+                </span>
+            </div>
+
+            <!-- Theme Toggle Switcher -->
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                    <span class="theme-text">Theme</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Layout Split (Sidebar + Content) -->
+        <div class="main-layout">
+            
+            <!-- Sidebar for Topic Filters -->
+            <aside class="sidebar">
+                <div class="sidebar-sticky">
+                    <div class="sidebar-header">
+                        <h2>Syllabus Topics</h2>
+                        <span class="topic-count-tag">Ext 1</span>
+                    </div>
+                    <p class="sidebar-desc">Filter by granular syllabus areas.</p>
+                    
+                    <!-- Buttons will be dynamically injected here by app.js -->
+                    <div id="filter-container" class="filter-list">
+                        <button class="filter-btn active" data-topic="All">
+                            <span class="filter-icon">❖</span> All Topics
+                        </button>
+                        <!-- JavaScript will append buttons like "Projectile Motion" here -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area for Questions -->
+            <main class="content-area">
+                <header class="content-header">
+                    <div>
+                        <h2 id="current-topic-title">All Topics</h2>
+                        <p class="subtitle">Showing the hardest curated questions with full step-by-step solutions.</p>
+                    </div>
+                </header>
+                
+                <!-- Question Cards will be dynamically injected here by app.js -->
+                <div id="questions-container" class="questions-grid">
+                    <!-- Initial Loading State -->
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading question bank...</p>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Dark Mode Controller Script -->
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme') || 'light';
+
+        document.documentElement.setAttribute('data-theme', currentTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            let newTheme = theme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+    </script>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
